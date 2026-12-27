@@ -1,0 +1,307 @@
+@font-face{font-family:Rakkas;src:url(../fonts/Rakkas-latin.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+@font-face{font-family:Rakkas;src:url(../fonts/Rakkas-latin-ext.woff2) format("woff2");font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02FF,U+1E00-1EFF}
+@font-face{font-family:Rakkas;src:url(../fonts/Rakkas-arabic.woff2) format("woff2");font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Alegreya;src:url(../fonts/Alegreya-latin.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+@font-face{font-family:Alegreya;src:url(../fonts/Alegreya-latin-ext.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02FF,U+1E00-1EFF}
+
+:root{
+  --pistache:#b9d04f;--encre:#18214c;--corail:#ff8a6b;--sucre:#fff;--ardoise:#1d1f24;--ton:#8a0f3f;
+  --marge:clamp(1.25rem,4vw,4rem);--tete:4.5rem;--grand:clamp(1.3rem,1.75vw,1.8rem);--moyen:clamp(1.6rem,2.3vw,2.4rem);
+  --sortie:cubic-bezier(.23,1,.32,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--tete) + 1rem);-webkit-text-size-adjust:100%}
+body{margin:0;font:500 1.25rem/1.45 Alegreya,Georgia,serif;font-variant-numeric:lining-nums;color:var(--encre);background:var(--sucre);overflow-x:clip}
+h1,h2,h3{font-family:Rakkas,Georgia,serif;font-weight:400;line-height:1;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,4.7vw,6.2rem)}
+h2{font-size:clamp(2.5rem,5.6vw,6rem)}
+h3{font-size:var(--moyen)}
+p{margin:0;text-wrap:pretty}
+img,video,canvas{display:block;max-width:100%;height:auto}
+ul,ol{list-style:none;margin:0;padding:0}
+a{color:inherit;text-underline-offset:.2em}
+address{font-style:normal}
+[lang=ar]{font-family:Rakkas,serif}
+:focus-visible{outline:3px solid var(--encre);outline-offset:3px;box-shadow:0 0 0 3px var(--sucre)} /* anneau double, visible sur tous les fonds */
+.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.saut{position:fixed;z-index:30;top:.5rem;left:.5rem;padding:.8rem 1rem;background:var(--encre);color:var(--sucre);transform:translateY(-200%)}
+.saut:focus{transform:none}
+.num{white-space:nowrap;margin-left:.3em}
+
+.bouton{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.7rem 1.5rem;border:0;border-radius:99px;font:700 1.2rem/1.2 Alegreya,Georgia,serif;font-variant-numeric:inherit;text-decoration:none;text-align:center;cursor:pointer;touch-action:manipulation;transition:transform .16s var(--sortie),background-color .2s ease}
+.bouton.encre{background:var(--encre);color:var(--sucre)}
+.bouton.corail{background:var(--corail);color:var(--encre)}
+.lien{display:inline-flex;align-items:center;min-height:3.25rem;padding:.5rem .25rem;border:0;background:none;color:inherit;font:700 1.2rem/1.2 Alegreya,Georgia,serif;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em;cursor:pointer;touch-action:manipulation;transition:transform .16s var(--sortie)}
+.bouton:active,.lien:active{transform:scale(.96)}
+[hidden]{display:none!important}
+.gestes{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem}
+.ton{font-weight:inherit;color:var(--ton)}
+.note{font-size:1.1rem}
+
+/* En-tete */
+.tete{position:fixed;z-index:20;inset:0 0 auto;height:var(--tete);display:flex;align-items:center;gap:clamp(1rem,2.4vw,2.4rem);padding:0 var(--marge);background:var(--sucre)}
+.marque{display:flex;align-items:center;gap:.6rem;margin-right:auto;min-height:2.75rem;font:400 1.5rem/1 Rakkas,serif;text-decoration:none;white-space:nowrap}
+.marque small{display:block;margin-top:.1rem;font:600 .95rem/1 Alegreya,Georgia,serif;color:var(--ton)}
+.marque [lang]{font-size:2.1rem;line-height:1.5;transform:translateY(.12em)}
+.tete nav{display:flex;gap:clamp(1rem,2.2vw,2.2rem)}
+.mamans .texte>p{font-size:var(--grand)}
+.venir .bouton{text-wrap:balance}
+.tete nav a{min-width:2.75rem;justify-content:center;display:flex;align-items:center;min-height:2.75rem;position:relative;font-weight:600;font-size:1.2rem;text-decoration:none}
+.tete nav a::after{content:"";position:absolute;z-index:-1;inset:auto 0 .7rem;height:.5em;background:var(--corail);transform:scaleX(0);transform-origin:0;transition:transform .3s var(--sortie)}
+.tete .bouton{min-height:2.75rem;padding:.4rem 1.2rem}
+.pouce{display:none}
+
+/* 1. Le recit : ouverture puis voyage dans la boite. Sans script, tout est pose a plat. */
+.recit{background:var(--pistache)}
+.scene{position:relative;padding-top:var(--tete);display:grid;grid-template-columns:40% 60%}
+.photo{grid-area:1/2;width:100%;height:calc(100svh - var(--tete));object-fit:cover;object-position:50% 34%}
+#sucre{display:none}
+.mot{position:absolute;left:46%;top:calc(var(--tete) + 6.5vw);translate:-50%;font-size:22vw;line-height:1;color:var(--sucre);pointer-events:none}
+.ouverture{grid-area:1/1;align-self:end;position:relative;z-index:2;padding:0 1rem clamp(1.5rem,5vh,3.5rem) var(--marge)}
+.chapo{margin:1.1rem 0 1.5rem;font-size:var(--grand);line-height:1.45;max-width:min(25em,92%)}
+.chapo [lang]{font-size:1.35em;line-height:1}
+.pres{grid-column:1/-1;padding:clamp(3rem,8vw,7rem) var(--marge)}
+.arrets{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem 2rem}
+.ardoise img{width:11rem;margin-bottom:.5rem}
+.ardoise p{margin-top:.5rem;font-size:var(--grand)}
+
+.anime .recit{height:620vh}
+.anime .scene{position:sticky;top:0;display:block;height:100svh;padding:0;overflow:hidden}
+.anime .photo{position:absolute;inset:var(--tete) 0 0 40%;width:60%}
+.anime #sucre{display:block;position:absolute;inset:0;width:100%;height:100%}
+.anime .scene{touch-action:pan-y}
+.anime .mot{display:none}
+.anime .ouverture{position:absolute;left:0;bottom:0;width:41%}
+.anime .pres{position:absolute;inset:0;padding:0;pointer-events:none}
+.anime .arrets{display:block}
+.anime .ardoise{position:absolute;top:50%;left:60%;width:min(30rem,34vw);padding:1.8rem 2rem 2rem;background:var(--ardoise);color:var(--sucre);opacity:0;border-radius:6px}
+.anime .ardoise.gauche{left:6%}
+.anime .ardoise img{display:none}
+.anime .ardoise h3{font-size:clamp(2.2rem,4vw,4rem)}
+.anime .ardoise p{margin-top:.8rem;;line-height:1.4}
+
+/* 2. Les mamans */
+.carreaux{height:120px;background:var(--encre) url(../images/carreaux.svg) 50% 0/120px}
+.mamans{display:grid;grid-template-columns:1fr 60%;background:var(--pistache);align-items:center}
+.mur{overflow:hidden;align-self:stretch}
+.mur img{width:100%;height:100%;object-fit:cover;object-position:0 0;transform-origin:0 0}
+.mamans .texte{padding:clamp(3rem,5vw,5rem) clamp(2rem,4vw,4rem) clamp(3rem,5vw,5rem) var(--marge)}
+.mamans h2{font-size:clamp(2.5rem,4.5vw,5rem)}
+blockquote{margin:1.8rem 0;font:400 clamp(1.6rem,2.35vw,2.7rem)/1.14 Rakkas,Georgia,serif;text-wrap:pretty}
+blockquote footer{margin-top:.6rem;font-size:1.5rem}
+blockquote a{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--ton);text-decoration-color:var(--corail);text-decoration-thickness:3px;text-underline-offset:.25em}
+.villes{display:flex;flex-wrap:wrap;gap:1.6rem .9rem;margin:1.6rem 0 1.4rem;padding:0;list-style:none;font:400 1.5rem/1 Rakkas,Georgia,serif;color:#fff6e6} /* les affiches du mur, une couleur par ville */
+.villes li{padding:1.1rem .85rem 1rem;border:4px solid #d8a92e;background:var(--ville);rotate:var(--pente);position:relative;transform-origin:50% -1rem;box-shadow:0 .35rem .5rem rgb(24 33 76/.3)}
+.villes li::before{content:"";position:absolute;left:50%;bottom:calc(100% + 4px);width:1.7rem;height:.85rem;translate:-50%;background:#7a5a12;clip-path:polygon(50% 0,100% 100%,92% 100%,50% 18%,8% 100%,0 100%)} /* la ficelle et son clou */
+.villes li:nth-child(1){--ville:#b5333f;--pente:-2deg}
+.villes li:nth-child(2){--ville:#1d5272;--pente:1.5deg}
+.villes li:nth-child(3){--ville:#1b706b;--pente:1deg}
+.villes li:nth-child(4){--ville:#2272a8;--pente:-1.5deg}
+.villes li:nth-child(5){--ville:#8c5a2b;--pente:2deg}
+
+/* 3. La poudre */
+.poudre,.boite{--ton:#7d0c38}
+.citron,.fetes{--ton:#ffd83d}
+.compte,.venir h3,.avis strong{color:var(--ton)}
+.poudre{position:relative;overflow:clip;display:grid;grid-template:auto 1fr/60% 1fr;background:var(--corail)}
+.poudre>div{overflow:hidden}
+.tas{grid-row:1/3}
+.poudre img{width:100%;height:100%;object-fit:cover}
+.poudre .texte{padding:clamp(3rem,6vw,6rem) var(--marge) clamp(2.5rem,4vw,4rem) clamp(2rem,4vw,4rem)}
+.poudre .texte{position:relative;z-index:1}
+.poudre h2{font-size:clamp(2.8rem,5.6vw,6.5rem);line-height:.95}
+.poudre .texte p{margin-top:1.4rem;font-size:var(--grand)}
+#neige{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* 3 bis. Le citron : la main entre par le bord droit */
+.citron{position:relative;overflow:clip;display:grid;grid-template-columns:1fr 54vw;align-items:start;background:var(--encre);color:var(--sucre)}
+.citron .texte{position:relative;z-index:1;grid-area:1/1;padding:clamp(4rem,8vw,8rem) 0 2.5rem var(--marge)}
+.citron h2{width:max-content;font-size:clamp(3rem,7.6vw,9rem);line-height:.95;color:#ffd83d}
+.citron h2{max-width:6.2em}
+.citron .texte p{margin-top:1.4rem;font-size:var(--grand);max-width:21em}
+.main{grid-area:1/2/3/3;width:100%;align-self:center;margin:clamp(2rem,5vw,5rem) 0}
+.film{position:relative;grid-area:2/1;width:min(24vw,24rem);margin:0 0 clamp(4rem,7vw,7rem) var(--marge)}
+.film video{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 45%}
+.film .bouton{margin-top:1rem}
+.citron :focus-visible{outline-color:var(--sucre)}
+
+/* 4. La boite */
+.boite{overflow:clip;padding:clamp(4rem,8vw,8rem) var(--marge);background:var(--corail)}
+.intro{display:grid;grid-template-columns:auto minmax(16rem,28rem);justify-content:space-between;align-items:end;gap:1.5rem 3rem}
+.intro p{font-size:var(--grand)}
+.intro strong{display:block;margin-bottom:.5rem;font:400 var(--moyen)/1.05 Rakkas,Georgia,serif}
+.atelier{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(1.5rem,4vw,4.5rem);margin-top:clamp(2rem,4vw,4rem);align-items:start}
+.plateau{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8rem .75rem}
+.carton{position:sticky;top:calc(var(--tete) + 1.5rem)}
+.commande{margin-top:clamp(1.5rem,4vw,4rem);display:grid;grid-template-columns:1.25fr 1fr;gap:0 clamp(1.5rem,4vw,4.5rem);align-items:start}
+.gateau{position:relative;display:flex;flex-direction:column;align-items:center;gap:.4rem;width:100%;padding:.25rem;border:0;background:none;color:inherit;font:400 clamp(1.1rem,1.35vw,1.4rem)/1.05 Rakkas,Georgia,serif;cursor:pointer;touch-action:manipulation}
+.gateau img{width:min(100%,13rem);aspect-ratio:1;object-fit:contain;transition:transform .35s var(--sortie)}
+.gateau:active img{transform:scale(.9);transition-duration:.1s}
+.gateau b{position:absolute;top:0;right:8%;min-width:2.1rem;height:2.1rem;padding:0 .5rem;border-radius:99px;background:var(--encre);color:var(--sucre);font-size:1.25rem;font-weight:400;line-height:2.1rem}
+.objet{position:relative;perspective:1400px}
+.fond{padding:.5rem;background:#efe6db;border:solid;border-width:1.1rem 1.1rem 1.4rem;border-color:#e3d8cb #f7f1ea #fff #d6c9ba;box-shadow:0 1.4rem 1.4rem -.2rem rgb(90 30 15/.4)} /* un vrai carton pose sur la table */
+#cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+#cases li{position:relative;aspect-ratio:1;background:url(../images/caissette.svg) 50%/100% no-repeat}
+#cases button{position:absolute;inset:0;width:100%;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;touch-action:manipulation}
+#cases img{width:100%;height:100%;object-fit:contain;padding:11%}
+.couvercle{position:absolute;inset:0;transform-origin:50% 0;transform:rotateX(105deg);visibility:hidden;transition:transform .7s var(--sortie),visibility 0s .7s}
+.couvercle div{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--sucre);color:var(--encre)}
+.couvercle span{font-size:clamp(7rem,13vw,13rem);line-height:1}
+.couvercle i{font:400 1.7rem/1 Rakkas,serif}
+.fermee .couvercle{transform:none;visibility:visible;transition:transform .7s var(--sortie)}
+.compte{margin-top:1rem;font:400 var(--moyen)/1.1 Rakkas,Georgia,serif}
+.carton .gestes{margin-top:.25rem}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+legend{padding:0;margin-bottom:.6rem}
+legend,.quand{font:400 1.6rem/1.2 Rakkas,Georgia,serif}
+fieldset label{position:relative;cursor:pointer}
+fieldset input{position:absolute;inset:0;width:100%;height:100%;margin:0;appearance:none;border-radius:99px;cursor:pointer}
+fieldset span{display:flex;align-items:center;min-height:2.75rem;padding:.4rem 1.1rem;border-radius:99px;background:#ffb59f;font-weight:600;transition:transform .16s var(--sortie),background-color .2s ease}
+fieldset input:checked+span{background:var(--encre);color:var(--sucre)}
+fieldset input:active+span{transform:scale(.96)}
+.quand{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:1.2rem}
+.quand input{min-height:2.75rem;padding:.4rem .9rem;border:2px solid var(--encre);border-radius:8px;background:var(--sucre);color:var(--encre);font:600 1.2rem Alegreya,Georgia,serif}
+.alerte{margin-top:.8rem;font-weight:600}
+.alerte:empty{display:none}
+.envoi .gestes{margin-top:1.2rem}
+.message{position:relative;margin:0;padding:1.1rem 1.3rem;border-radius:1.3rem 1.3rem 1.3rem .3rem;background:var(--sucre);white-space:pre-line}
+.commande .note{margin-top:1rem}
+.commande .note a{display:inline-block;padding:.65rem 0}
+.secours{margin-top:2rem;font-size:var(--grand)}
+html:not(.js) .atelier{display:block}
+html:not(.js) :is(.carton,.commande,#lecture,#eclat){display:none}
+
+/* 5. Les fetes */
+.fetes{position:relative;height:calc(100svh - var(--tete));min-height:40rem;overflow:clip;background:#e9b9c0}
+.nacre{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover}
+#eclat{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.panneau{position:absolute;left:0;bottom:0;width:min(46rem,60%);padding:clamp(2rem,4vw,4rem) clamp(2rem,4vw,4rem) clamp(2rem,4vw,4rem) var(--marge);background:var(--encre);color:var(--sucre)}
+.panneau p{margin:1.2rem 0 1.6rem;font-size:var(--grand)}
+.panneau :focus-visible{outline-color:var(--sucre)}
+
+/* 6. Le sale */
+.sale{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;background:var(--ardoise);color:var(--sucre)}
+.sale h3{color:#ffd83d}
+.sale h3+.prix{margin-top:1rem}
+.sale .texte{padding:clamp(4rem,8vw,8rem) clamp(1.5rem,4vw,4rem) clamp(4rem,8vw,8rem) var(--marge)}
+.prix{margin:2.2rem 0;font-family:Rakkas,serif;font-size:var(--moyen);line-height:1.15}
+.prix li{display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0}
+.prix strong{font-weight:400;color:var(--pistache);white-space:nowrap}
+.sale .note{margin-top:1rem}
+.etal{display:grid;grid-template:1.2fr 1fr/1fr 1fr}
+.etal div{overflow:hidden;min-height:0}
+.etal div:first-child{grid-column:1/-1}
+.etal img{width:100%;height:100%;object-fit:cover}
+
+/* 7. Venir */
+.venir{display:grid;grid-template-columns:1fr 1fr;background:var(--pistache)}
+.venir .texte{padding:clamp(4rem,8vw,8rem) clamp(1.5rem,4vw,4rem) clamp(4rem,8vw,8rem) var(--marge)}
+.adresses{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem 2rem;margin:2.5rem 0}
+address p{margin-top:.8rem}
+address .bouton{margin-top:1.2rem}
+.ouvert{font-weight:700}
+.ouvert:empty{display:none}
+.avis{font-size:var(--grand)}
+.avis strong{font:400 var(--moyen)/1 Rakkas,serif}
+.lieu{overflow:hidden}
+.lieu img{width:100%;height:100%;object-fit:cover}
+
+.pied{padding:clamp(2rem,5vw,4rem) var(--marge) 2rem;background:var(--encre);color:var(--sucre);display:grid;grid-template-columns:auto 1fr;align-items:end;gap:1.5rem 3rem}
+.pied :focus-visible{outline-color:var(--sucre)}
+.geant{font-size:clamp(9rem,26vw,26rem);line-height:.95;color:var(--sucre)}
+.pied div{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.25rem 2rem;font-size:var(--grand)}
+.pied a:active,.tete nav a:active,.marque:active{transform:scale(.96)}
+.marque,.tete nav a,.pied a{transition:transform .16s var(--sortie)}
+.pied a{display:inline-flex;align-items:center;min-height:2.75rem}
+.demo{grid-column:1/-1;font-size:1.1rem}
+
+/* Page mentions */
+.simple main{max-width:46rem;padding:calc(var(--tete) + 4rem) var(--marge) 5rem}
+.simple h2{font-size:var(--moyen);margin:2.4rem 0 .6rem}
+.simple .pied{display:block}
+
+@media (hover:hover) and (pointer:fine){
+  .bouton.encre:hover{background:#2a3780}
+  .bouton.corail:hover{background:#ffa58c}
+  .tete nav a:hover::after{transform:none}
+  .marque:hover,.pied a:hover{text-decoration:underline;text-decoration-color:var(--corail);text-decoration-thickness:3px}
+  .gateau:hover img{transform:translateY(-6%) rotate(-5deg) scale(1.08)}
+  #cases button:hover img{transform:scale(.88)}
+  fieldset label:hover input:not(:checked)+span{background:#ffd0c2}
+}
+
+@media (max-width:1100px){
+  .tete .num{display:none}
+  .atelier,.commande{grid-template-columns:1fr}
+  .carton{position:static}
+  .envoi{margin-top:1.4rem}
+  .plateau{grid-row:auto}
+  .gateau img{width:min(100%,9.5rem)}
+  .citron h2{font-size:7vw}
+}
+@media (max-width:860px){
+  :root{--tete:3.75rem}
+  body{padding-bottom:calc(3.75rem + env(safe-area-inset-bottom))}
+  .tete nav,.tete .bouton{display:none}
+  .simple .tete .bouton{display:inline-flex}
+  .pouce{position:fixed;z-index:20;inset:auto 0 0;display:grid;grid-template-columns:1fr 1.4fr 1fr;white-space:nowrap;padding-bottom:env(safe-area-inset-bottom);background:var(--encre)}
+  .pouce a{display:flex;align-items:center;justify-content:center;min-height:3.75rem;font-weight:700;text-decoration:none;background:var(--corail);transition:background-color .15s ease}
+  .pouce a+a{background:var(--encre);color:var(--sucre)}
+  .pouce a+a+a{background:var(--pistache);color:var(--encre)}
+  .poudre{display:block}
+  .tas{aspect-ratio:4/5}
+  .poudre .texte{padding:3rem var(--marge)}
+  .pouce a:active{background:var(--pistache);color:var(--encre)}
+  .carreaux{height:80px;background-size:80px}
+  .mamans,.sale,.venir,.intro{grid-template-columns:1fr}
+  .mur img{aspect-ratio:1500/1025}
+  .mamans .texte,.sale .texte,.venir .texte{padding:3.5rem var(--marge)}
+  .citron{display:block;padding-bottom:3.5rem}
+  .citron h2{font-size:clamp(2.8rem,13vw,5rem)}
+  .citron .texte{padding:3.5rem var(--marge) 0}
+  .main{margin:0 0 -1rem}
+  .film{width:auto;margin:0 var(--marge);position:relative;z-index:1}
+  .plateau{gap:1rem 0}
+  .fetes{height:auto;min-height:0;display:flex;flex-direction:column}
+  .fetes .nacre{position:static;height:78svh}
+  #eclat{height:78svh}
+  .panneau{position:static;width:100%;padding:2.5rem var(--marge) 3.5rem}
+  .etal{grid-template:auto auto/1fr 1fr}
+  .etal img{aspect-ratio:4/3}
+  .lieu{aspect-ratio:4/3}
+  .pied{grid-template-columns:1fr}
+  .pied div{justify-content:flex-start}
+}
+@media (max-width:860px) and (orientation:portrait){
+  h1{font-size:min(10.6vw,4.2rem)}
+  .scene{display:block}
+  .photo{height:56svh}
+  .mot{left:50%;top:calc(var(--tete) + 14svh);font-size:min(46vw,24svh)}
+  .ouverture,.anime .ouverture{width:100%;padding:1.4rem var(--marge) 1.4rem}
+  .anime .ouverture{bottom:calc(3.75rem + env(safe-area-inset-bottom))}
+  .anime .photo{inset:var(--tete) 0 auto;width:100%;height:calc(60svh - var(--tete))}
+  .chapo{margin:.7rem 0 .6rem}
+  .ouverture .gestes{gap:.25rem 1.1rem}
+  .ouverture .bouton{padding-inline:1.25rem}
+  .anime .recit{height:560vh}
+  .anime .ardoise,.anime .ardoise.gauche{left:var(--marge);right:var(--marge);width:auto;top:auto;bottom:calc(5.25rem + env(safe-area-inset-bottom));padding:1.3rem 1.4rem 1.4rem}
+  .anime .ardoise.haut{top:calc(var(--tete) + 1.25rem);bottom:auto}
+}
+@media (max-width:860px) and (orientation:landscape){ /* telephone couche : deux colonnes, comme sur ordinateur */
+  h1{font-size:min(4.7vw,10svh)}
+  .ouverture{padding-bottom:1rem}
+  .anime .ouverture{bottom:3.75rem}
+  .chapo{margin:.5rem 0;font-size:1.1rem;line-height:1.3}
+  .ouverture .gestes{gap:0 1rem}
+  .ouverture .gestes>*{min-height:2.75rem;font-size:1rem}
+  .ouverture .bouton{padding:.4rem 1rem}
+  .anime .ardoise{padding:1rem 1.2rem}
+}
+@media (max-width:520px){
+  .plateau{grid-template-columns:repeat(3,1fr)}
+  .adresses,.arrets{grid-template-columns:1fr}
+  .commande .bouton{width:100%}
+}
+@media (max-width:340px){.plateau{grid-template-columns:1fr 1fr}}
+@media (max-height:520px) and (min-width:861px){.anime .ouverture h1{font-size:2.4rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
